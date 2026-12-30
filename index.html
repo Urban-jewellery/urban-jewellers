@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0f14">
+<title>Urban Jewellers</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}
+#out{margin-top:8px;background:transparent;color:#fff;border-color:var(--cyan);padding:4px 12px;font-size:12px}
+/* layout: brand band, single column of panels, bottom tab bar */
+:root{color-scheme:light;--bg:#f2fbfd;--card:#ffffff;--fg:#0b0f14;--mute:#4d5b66;--line:#cfe8ee;--cyan:#00c2e0;--deep:#006d82;--black:#0b0f14;--good:#08754a;--bad:#c4123f;--rainbow:linear-gradient(90deg,#00c2e0,#4361ee,#b5179e,#f72585,#ff9e00,#38b000);--disp:Poppins,system-ui,sans-serif;--body:Inter,system-ui,sans-serif}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:14px}
+header{background:var(--black);color:var(--cyan);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:12px;text-align:center}
+h1{font:700 27px var(--disp);letter-spacing:.12em;margin:0}header p{margin:2px 0 0;font:600 15px var(--disp);opacity:.85}
+main{max-width:760px;margin:auto;padding-block:14px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav{position:sticky;top:env(safe-area-inset-top,0px);display:flex;background:var(--deep);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--black);z-index:10}
+nav button{flex:1;background:none;border:0;border-radius:0;color:var(--cyan);opacity:.65;padding:14px 2px;font-size:11.5px}
+nav button[aria-current=page]{opacity:1;background:var(--black);box-shadow:inset 0 -3px var(--cyan)}
+h2{font:700 22px var(--disp);color:var(--deep);margin:18px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid .card{margin:0}.wide{grid-column:1/-1}
+.num{font:700 22px var(--body);font-variant-numeric:tabular-nums;margin-top:4px;overflow-wrap:anywhere}
+.mute{color:var(--mute);font-size:12px}.good{color:var(--good)}.bad{color:var(--bad)}
+label{display:block;font-weight:600;font-size:12px;margin:10px 0 4px}
+input,select,textarea{width:100%;box-sizing:border-box;font:16px var(--body);padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);min-width:0}
+button{font:600 14px var(--body);padding:10px 14px;border-radius:8px;border:1px solid var(--deep);background:var(--deep);color:#fff5e1;cursor:pointer}
+button.alt{background:transparent;color:var(--deep)}button.small{padding:6px 10px;font-size:12px}button:disabled{opacity:.5}
+:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>.grow{flex:1;min-width:0}.between{justify-content:space-between}
+.full{width:100%;margin-top:12px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);font-size:12.5px}th{color:var(--mute);font-weight:600}
+.chip{border:1px solid currentColor;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:600}
+.bar{height:9px;background:var(--deep);border-radius:4px;min-width:2px}
+svg text{fill:var(--mute);font:10px var(--body)}svg rect{fill:var(--deep)}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:11px;border-radius:8px;text-align:center;z-index:9}
+header{color:#fff}header p{color:var(--cyan);opacity:1}
+nav{background:var(--black);border-top:4px solid;border-image:var(--rainbow) 1}
+nav button{color:#fff;opacity:.75}nav button[aria-current=page]{background:var(--cyan);color:var(--black);box-shadow:none;font-weight:700}
+h2{color:var(--black)}h2::after{content:"";display:block;width:56px;height:4px;border-radius:4px;background:var(--rainbow)}
+.card{border-radius:14px;box-shadow:0 2px 10px rgba(0,109,130,.09)}
+button{background:var(--cyan);border-color:var(--cyan);color:var(--black)}button.alt{background:#fff;color:var(--deep);border-color:var(--cyan)}
+.bar{background:var(--rainbow)}svg rect{fill:#00a8c4}
+.grid .card{border:0;color:#fff;background:linear-gradient(135deg,#006d82,#0a4f9e)}
+.grid .card:nth-child(2){background:linear-gradient(135deg,#08754a,#056b60)}
+.grid .card:nth-child(3){background:linear-gradient(135deg,#5a189a,#3a0ca3)}
+.grid .card:nth-child(4){background:linear-gradient(135deg,#b5179e,#7209b7)}
+.grid .card:nth-child(5){background:linear-gradient(135deg,#b23a00,#c4123f)}
+.grid .card:has(.num.bad){background:linear-gradient(135deg,#c4123f,#800f2f)}
+.grid .card .mute,.grid .card .num{color:#fff}
+</style>
+</head>
+<body>
+<header><h1>URBAN JEWELLERS</h1><p>A Little Mystery. A Lot of Sparkle</p><button id="out" hidden>Logout</button></header>
+<nav id="nav"></nav>
+<main id="app"><div class="card">Data khul raha hai…</div></main>
+<div id="toast" role="status" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+const COMM=50, PLAT=["Meesho","WhatsApp","Instagram","YouTube","Other Online Website","Self"], BADST=["RTO","Return","Cancel"];
+/*CALC*/
+const gone=(o,i)=>i.qty-(BADST.includes(o.status)?i.back||0:0);
+function used(orders){const u={};orders.forEach(o=>o.items.forEach(i=>u[i.id]=(u[i.id]||0)+gone(o,i)));return u}
+function summary(orders,inv,from,to,ch){
+  const inR=d=>(!from||d>=from)&&(!to||d<=to);
+  const os=orders.filter(o=>inR(o.date)&&(!ch||o.platform===ch));
+  const done=os.filter(o=>o.status==="Complete"), bad=os.filter(o=>BADST.includes(o.status));
+  const sum=(a,f)=>a.reduce((t,x)=>t+f(x),0);
+  const sales=sum(done,o=>o.sale), cost=sum(done,o=>o.tpv), comm=sum(done,o=>o.comm?COMM:0), loss=sum(bad,o=>o.loss||0), recov=sum(bad,o=>o.recov||0);
+  // Other expenses have no channel, so they count only when all channels are shown
+  const exp=ch?0:sum(inv.filter(i=>i.cat==="expense"&&inR(i.date)),i=>i.pv*i.qty);
+  return {os,done,bad,sales,cost,comm,loss,recov,exp,profit:sales-cost-comm-loss+recov-exp}
+}
+/*END*/
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rs=n=>(n<0?"−₹":"₹")+Math.abs(Math.round(n*100)/100).toLocaleString("en-IN");
+const today=()=>new Date().toLocaleDateString("en-CA");
+const dm=d=>d.split("-").reverse().join("/");
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+let db=null, tab="dash", inv=[], orders=[], staff=[], busy=false;
+let f={from:today().slice(0,8)+"01",to:today(),ch:""}, draft=newDraft(), editId=null, parked=null, invId=uid(), stFilter="Pending";
+function newDraft(){return {id:uid(),staff:"",platform:"Meesho",date:today(),type:"COD",sale:"",comm:"yes",ref:"",items:[]}}
+function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,3500)}
+
+const ok=r=>{if(r.error)throw r.error;return r.data};
+async function all(name){
+  let out=[];
+  for(let from=0;;from+=1000){
+    const rows=ok(await db.from("records").select("data").eq("col",name).order("k").range(from,from+999));
+    out.push(...rows.map(r=>r.data));
+    if(rows.length<1000)return out;
+  }
+}
+async function load(){
+  const [a,b,c]=await Promise.all([all("inventory"),all("orders"),all("staff")]);
+  inv=a;orders=b;staff=c;
+}
+const put=async(col,x)=>ok(await db.from("records").upsert({col,k:x.k,data:x}));
+const drop=async(col,k)=>ok(await db.from("records").delete().eq("col",col).eq("k",k));
+async function act(fn,msg){
+  if(busy)return;busy=true;
+  document.querySelectorAll("button").forEach(b=>b.disabled=true);
+  try{await fn();await load();if(msg)toast(msg)}
+  catch(e){toast(e.user||"Save nahi hua. Internet check karke dobara koshish karein.")}
+  busy=false;document.querySelectorAll("button").forEach(b=>b.disabled=false);render();
+}
+const fail=m=>{throw {user:m}};
+const inOrder=id=>orders.some(o=>o.items.some(i=>i.id===id));
+const stockItems=()=>inv.filter(i=>i.cat==="stock");
+const left=(i,u=used(orders))=>i.qty-(u[i.k]||0);
+const opt=(v,sel,label=v)=>`<option value="${esc(v)}"${v===sel?" selected":""}>${esc(label)}</option>`;
+
+const views={
+dash(){
+  const s=summary(orders,inv,f.from,f.to,f.ch),u=used(orders);
+  const card=(t,v,cls="",sub="")=>`<div class="card"><div class="mute">${t}</div><div class="num ${cls}">${v}</div><div class="mute">${sub}</div></div>`;
+  const days={};s.done.forEach(o=>days[o.date]=(days[o.date]||0)+o.sale);
+  const dl=Object.keys(days).sort().slice(-14),mx=Math.max(1,...dl.map(d=>days[d]));
+  const graph=dl.length?`<svg viewBox="0 0 320 150" width="100%" role="img" aria-label="Daily sales graph"><text x="0" y="10">Sabse zyada ${rs(mx)}</text>${dl.map((d,i)=>{const w=320/Math.max(dl.length,7),h=days[d]/mx*110;return `<rect x="${i*w+3}" y="${132-h}" width="${w-6}" height="${h}" rx="2"><title>${dm(d)}: ${rs(days[d])}</title></rect><text x="${i*w+w/2}" y="145" text-anchor="middle">${d.slice(8)}/${d.slice(5,7)}</text>`}).join("")}</svg>`:`<div class="mute">Complete order hone par graph dikhega.</div>`;
+  const ch=PLAT.map(p=>{const a=s.os.filter(o=>o.platform===p),d=a.filter(o=>o.status==="Complete");return {p,n:a.length,d:d.length,b:a.filter(o=>BADST.includes(o.status)).length,s:d.reduce((t,o)=>t+o.sale,0)}});
+  const cm=Math.max(1,...ch.map(c=>c.s));
+  return `<div class="card"><div class="row"><div class="grow"><label for="from">Se</label><input type="date" id="from" value="${f.from}"></div><div class="grow"><label for="to">Tak</label><input type="date" id="to" value="${f.to}"></div></div>
+  <label for="ch">Channel</label><select id="ch">${opt("",f.ch,"Sab channels")}${PLAT.map(p=>opt(p,f.ch)).join("")}</select>
+  <div class="row" style="margin-top:10px"><button class="alt small" data-a="range" data-v="day">Aaj</button><button class="alt small" data-a="range" data-v="month">Is mahine</button><button class="alt small" data-a="range" data-v="all">Sab</button><button class="small" data-a="refresh">Refresh</button></div></div>
+  <h2>Business Dashboard</h2><div class="grid">
+  ${card("Net Sales (Complete)",rs(s.sales),"",`${s.done.length} orders`)}
+  ${card("Net Profit / Loss",rs(s.profit),s.profit<0?"bad":"good",s.profit<0?"Nuksaan":"Munafa")}
+  ${card("Total Orders",s.os.length,"",`${s.os.filter(o=>o.status==="Pending").length} pending`)}
+  ${card("Delivered",s.done.length)}
+  <div class="card wide"><div class="mute">Return / RTO / Cancel</div><div class="num">${s.bad.length}</div><div class="mute">${BADST.map(x=>x+": "+s.bad.filter(o=>o.status===x).length).join(" · ")}</div></div></div>
+  <div class="card" style="margin-top:10px"><div class="mute">Profit ka hisaab</div><table><tr><td>Sales</td><td>${rs(s.sales)}</td></tr><tr><td>Jar ka saamaan</td><td>−${rs(s.cost)}</td></tr><tr><td>Commission</td><td>−${rs(s.comm)}</td></tr><tr><td>Return/RTO/Cancel loss</td><td>−${rs(s.loss)}</td></tr><tr><td>Refund recovery</td><td>+${rs(s.recov)}</td></tr><tr><td>Other expenses</td><td>${f.ch?"sirf Sab channels mein":"−"+rs(s.exp)}</td></tr></table></div>
+  <h2>Sales Trend</h2><div class="card">${graph}<div class="mute">Aakhri 14 sale wale din</div></div>
+  <h2>Channel Sales &amp; Breakdown</h2><div class="card">${ch.map(c=>`<div style="margin-bottom:12px"><div class="row between"><span>${c.p}</span><b>${rs(c.s)}</b></div>${c.s?`<div class="bar" style="width:${c.s/cm*100}%"></div>`:""}<div class="mute">Orders ${c.n} · Delivered ${c.d} · Wapas/Cancel ${c.b}</div></div>`).join("")}</div>`
+},
+inv(){
+  const e=inv.find(i=>i.k===editId)||{cat:"stock",name:"",pv:"",mv:"",qty:"",date:today()},u=used(orders);
+  const st=stockItems(),ex=inv.filter(i=>i.cat==="expense");
+  return `<h2>${editId?"Entry badlein":"New Inventory Entry"}</h2><form class="card" id="invForm">
+  <label for="cat">Category</label><select id="cat">${opt("stock",e.cat,"Stocks / Inventory")}${opt("expense",e.cat,"Other Expenses")}</select>
+  <label for="name">Product Name / Describe Your Item</label><input id="name" required maxlength="80" value="${esc(e.name)}">
+  <div class="row"><div class="grow"><label for="pv">Purchase Value (1 ka ₹)</label><input id="pv" type="number" min="0" step="0.01" required inputmode="decimal" value="${e.pv}"></div><div class="grow"><label for="mv">Market Value (1 ka ₹)</label><input id="mv" type="number" min="0" step="0.01" inputmode="decimal" value="${e.mv}"></div></div>
+  <div class="row"><div class="grow"><label for="qty">Quantity${editId?" (ab tak ki total)":""}</label><input id="qty" type="number" min="1" step="1" required inputmode="numeric" value="${e.qty}"></div><div class="grow"><label for="date">Date</label><input id="date" type="date" required value="${e.date}"></div></div>
+  <button class="full">${editId?"Badlav save karein":"Add karein"}</button>${editId?`<button type="button" class="alt full" data-a="noedit">Rehne dein</button>`:""}</form>
+  <h2>Stock</h2>${st.length?st.map(i=>{const l=left(i,u);return `<div class="card"><div class="row between"><b>${esc(i.name)}</b><span class="chip ${l<=5?"bad":"good"}">${l} bacha</span></div><div class="mute">Purchase ${rs(i.pv)} · Market ${rs(i.mv)} · Liya ${i.qty} · Jar mein ${u[i.k]||0}<br>Bache stock ki keemat ${rs(l*i.pv)}</div><div class="row" style="margin-top:8px"><button class="alt small" data-a="edit" data-v="${i.k}">Badlein</button>${inOrder(i.k)?"":`<button class="alt small" data-a="delInv" data-v="${i.k}">Hatayein</button>`}</div></div>`}).join(""):`<div class="card mute">Abhi stock nahi hai. Upar se pehla product add karein.</div>`}
+  <h2>Other Expenses</h2>${ex.length?ex.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(i=>`<div class="card"><div class="row between"><b>${esc(i.name)}</b><b>${rs(i.pv*i.qty)}</b></div><div class="mute">${dm(i.date)} · ${i.qty} × ${rs(i.pv)}</div><div class="row" style="margin-top:8px"><button class="alt small" data-a="edit" data-v="${i.k}">Badlein</button><button class="alt small" data-a="delInv" data-v="${i.k}">Hatayein</button></div></div>`).join(""):`<div class="card mute">Koi kharcha nahi.</div>`}`
+},
+jar(){
+  const d=draft,u=used(orders.filter(o=>o.k!==d.id)),inJar=id=>d.items.filter(x=>x.id===id).reduce((t,x)=>t+gone(d,x),0);
+  const av=stockItems().filter(i=>left(i,u)-inJar(i.k)>0);
+  const tp=d.items.reduce((t,x)=>t+x.pv*x.qty,0),tm=d.items.reduce((t,x)=>t+x.mv*x.qty,0);
+  return `${d.edit?`<div class="card"><b>Order badal rahe hain: ${esc(d.ref||"Order "+d.id.slice(-4))}</b><div class="mute">Status: ${d.status}. Item hata kar ya jod kar neeche save karein.</div><button class="alt small" data-a="noOrderEdit" style="margin-top:8px">Rehne dein</button></div>`:""}<h2>Order Details</h2><div class="card">
+  <label for="staff">Staff</label><select id="staff" data-d="staff">${opt("",d.staff,"Staff chunein")}${staff.map(s=>opt(s.k,d.staff,s.name)).join("")}${d.edit&&!staff.some(s=>s.k===d.staff)?opt(d.staff,d.staff,d.staffName):""}</select>
+  <label for="platform">Platform</label><select id="platform" data-d="platform">${PLAT.map(p=>opt(p,d.platform)).join("")}</select>
+  <div class="row"><div class="grow"><label for="odate">Date</label><input type="date" id="odate" data-d="date" value="${d.date}"></div><div class="grow"><label for="otype">Order Type</label><select id="otype" data-d="type">${opt("COD",d.type)}${opt("Prepaid",d.type)}</select></div></div>
+  <div class="row"><div class="grow"><label for="sale">Sale Amount ₹</label><input type="number" min="0" step="0.01" inputmode="decimal" id="sale" data-d="sale" value="${esc(d.sale)}"></div><div class="grow"><label for="comm">₹${COMM} commission?</label><select id="comm" data-d="comm">${opt("yes",d.comm,"Yes")}${opt("no",d.comm,"No")}</select></div></div>
+  <label for="ref">Order ID / customer (optional)</label><input id="ref" maxlength="60" data-d="ref" value="${esc(d.ref)}"></div>
+  <h2>Jar Banayein</h2><div class="card">${av.length?`<label for="pick">Product</label><select id="pick">${av.map(i=>`<option value="${i.k}">${esc(i.name)} (${left(i,u)-inJar(i.k)} bacha, ${rs(i.pv)})</option>`).join("")}</select><label for="pq">Quantity</label><div class="row"><input class="grow" style="flex:1;width:auto" id="pq" type="number" min="1" step="1" value="1" inputmode="numeric"><button data-a="addP">Add Product</button></div>`:`<div class="mute">Jodne ke liye stock nahi bacha. Inventory mein stock add karein.</div>`}</div>
+  ${d.items.map((x,n)=>`<div class="card row between"><div class="grow"><b>${esc(x.name)}</b><div class="mute">${x.qty} × ${rs(x.pv)} = ${rs(x.pv*x.qty)} · Market ${rs(x.mv*x.qty)}</div></div><button class="alt small" data-a="remP" data-v="${n}">Hatayein</button></div>`).join("")}
+  <div class="grid"><div class="card"><div class="mute">Total Purchase Value</div><div class="num">${rs(tp)}</div></div><div class="card"><div class="mute">Total Market Value</div><div class="num">${rs(tm)}</div></div></div>
+  <button class="full" data-a="done"${d.items.length?"":" disabled"}>${d.edit?"Badlav save karein":"Jar Complete"}</button>`
+},
+ret(){
+  const list=orders.filter(o=>!stFilter||o.status===stFilter).sort((a,b)=>b.date.localeCompare(a.date)||b.k.localeCompare(a.k));
+  return `<h2>Returns / RTO / Complete</h2><select id="stf" aria-label="Status filter">${["Pending","Complete",...BADST].map(s=>opt(s,stFilter,`${s} (${orders.filter(o=>o.status===s).length})`)).join("")}${opt("",stFilter,`Sab orders (${orders.length})`)}</select>
+  <label for="q">Order ID ya staff se dhoondhein</label><input id="q" type="search">
+  <div style="margin-top:10px">${list.length?list.slice(0,100).map(o=>`<div class="card ord" data-s="${esc((o.ref+" "+o.staffName).toLowerCase())}"><div class="row between"><b>${esc(o.ref||"Order "+o.k.slice(-4))}</b><b>${rs(o.sale)}</b></div><div class="mute">${dm(o.date)} · ${esc(o.staffName)} · ${esc(o.platform)} · ${o.type} · Commission ${o.comm?"Yes":"No"}<br>${o.items.map(i=>esc(i.name)+" ×"+i.qty).join(", ")}${BADST.includes(o.status)?`<br>Loss ${rs(o.loss||0)} · Recovery ${rs(o.recov||0)}`:""}</div>
+  <label for="s_${o.k}">Status</label><select id="s_${o.k}" class="st" data-k="${o.k}">${["Pending","Complete",...BADST].map(s=>opt(s,o.status)).join("")}</select>
+  <div id="x_${o.k}"${BADST.includes(o.status)?"":" hidden"}><p class="mute" style="margin:10px 0 0">Har product mein likhein kitne wapas stock mein rakhne hain. Baaki loss mein jayenge.</p>
+  ${o.items.map((i,n)=>`<label for="b_${o.k}_${n}">${esc(i.name)} (jar mein ${i.qty}) · wapas rakhein</label><input type="number" class="back" data-k="${o.k}" id="b_${o.k}_${n}" min="0" max="${i.qty}" step="1" inputmode="numeric" value="${i.back||0}">`).join("")}
+  <label for="d_${o.k}">Date</label><input type="date" id="d_${o.k}" value="${o.sdate||today()}">
+  <label for="l_${o.k}">Kitna loss hua ₹ (charges ho to jod dein)</label><input type="number" min="0" step="0.01" inputmode="decimal" id="l_${o.k}" value="${BADST.includes(o.status)?o.loss:o.tpv}">
+  <label for="r_${o.k}">Ask for refund?</label><select id="r_${o.k}" class="rf" data-k="${o.k}">${opt("no",o.refund?"yes":"no","No")}${opt("yes",o.refund?"yes":"no","Yes")}</select>
+  <div id="rb_${o.k}"${o.refund?"":" hidden"}><label for="v_${o.k}">Kitna amount recovery hua ₹</label><input type="number" min="0" step="0.01" inputmode="decimal" id="v_${o.k}" value="${o.recov||""}"></div>
+  <label for="m_${o.k}">Description</label><input id="m_${o.k}" maxlength="200" value="${esc(o.desc)}"></div>
+  <div class="row between" style="margin-top:10px"><button class="small" data-a="status" data-v="${o.k}">Status save karein</button><button class="alt small" data-a="editOrder" data-v="${o.k}">Order badlein</button><button class="alt small" data-a="delOrder" data-v="${o.k}">Galat entry hatayein</button></div></div>`).join(""):`<div class="card mute">Is status mein koi order nahi.</div>`}${list.length>100?`<div class="mute">Naye 100 orders dikh rahe hain.</div>`:""}</div>`
+},
+staff(){
+  return `<h2>Staff</h2><form class="card" id="staffForm"><label for="sname">Naya staff, sirf naam</label><input id="sname" required maxlength="40"><button class="full">Staff add karein</button></form>
+  ${staff.map(s=>{const a=orders.filter(o=>o.staffId===s.k),n=st=>a.filter(o=>o.status===st&&o.comm).length;return `<div class="card"><div class="row between"><b>${esc(s.name)}</b><button class="alt small" data-a="delStaff" data-v="${s.k}">Hatayein</button></div><div class="mute">Orders ${a.length} · Delivered ${a.filter(o=>o.status==="Complete").length}<br>Return/RTO/Cancel: ${a.filter(o=>BADST.includes(o.status)).length} (commission nahi bana: ${rs(a.filter(o=>BADST.includes(o.status)&&o.comm).length*COMM)})<br>Commission bana: <b>${rs(n("Complete")*COMM)}</b> · Pending orders par: ${rs(n("Pending")*COMM)}</div></div>`}).join("")||`<div class="card mute">Abhi koi staff nahi.</div>`}`
+}};
+
+const TABS=[["dash","Dashboard"],["inv","Inventory"],["jar","Jar & Order"],["ret","Returns"],["staff","Staff"]];
+function render(){
+  $("nav").innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}"${k===tab?' aria-current="page"':""}>${l}</button>`).join("");
+  $("app").innerHTML=views[tab]();
+}
+function sure(b){ // second tap confirms
+  if(b.dataset.sure)return true;b.dataset.sure=1;b.textContent="Pakka? Phir dabayein";return false;
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||!db||busy)return;
+  if(b.dataset.tab){tab=b.dataset.tab;editId=null;render();scrollTo(0,0);return}
+  const a=b.dataset.a,v=b.dataset.v;if(!a)return;
+  if(a==="range"){f.to=v==="all"?"":today();f.from=v==="all"?"":v==="day"?today():today().slice(0,8)+"01";render()}
+  else if(a==="refresh")act(async()=>{},"Dashboard refresh ho gaya");
+  else if(a==="edit"){editId=v;render();scrollTo(0,0)}
+  else if(a==="noedit"){editId=null;render()}
+  else if(a==="delInv"){if(sure(b))act(async()=>{await load();if(inOrder(v))fail("Yeh product jar mein use ho chuka hai.");await drop("inventory",v);if(editId===v)editId=null},"Hata diya")}
+  else if(a==="addP"){
+    const i=inv.find(x=>x.k===$("pick").value),q=Number($("pq").value),old=draft.items.find(x=>x.id===i.k);
+    const free=left(i,used(orders.filter(o=>o.k!==draft.id)))-(old?gone(draft,old):0);
+    if(!Number.isInteger(q)||q<1)return toast("Sahi quantity likhein");
+    if(q>free)return toast(`Sirf ${free} bacha hai`);
+    if(old)old.qty+=q;else draft.items.push({id:i.k,name:i.name,pv:i.pv,mv:i.mv,qty:q});
+    render()}
+  else if(a==="remP"){draft.items.splice(Number(v),1);render()}
+  else if(a==="editOrder"){
+    const o=orders.find(x=>x.k===v);if(!draft.edit)parked=draft;
+    draft={id:o.k,edit:true,status:o.status,staff:o.staffId,staffName:o.staffName,platform:o.platform,date:o.date,type:o.type,sale:String(o.sale),comm:o.comm?"yes":"no",ref:o.ref,items:structuredClone(o.items)};
+    tab="jar";render();scrollTo(0,0)}
+  else if(a==="noOrderEdit"){draft=parked||newDraft();parked=null;tab="ret";render()}
+  else if(a==="done"){
+    const d=draft;
+    if(!d.staff)return toast("Staff chunein");
+    if(!d.date)return toast("Date chunein");
+    if(d.sale===""||Number(d.sale)<0)return toast("Sale Amount likhein");
+    act(async()=>{
+      await load();
+      if(d.edit){
+        const cur=orders.find(x=>x.k===d.id);if(!cur)fail("Order nahi mila");
+        const bad=BADST.includes(cur.status),s=staff.find(y=>y.k===d.staff);
+        const items=d.items.map(x=>{const old=cur.items.find(y=>y.id===x.id);return {...x,back:Math.min(old?.back||0,x.qty)}});
+        const value=a=>a.reduce((t,x)=>t+x.pv*gone(cur,x),0);
+        const next={...cur,staffId:d.staff,staffName:s?s.name:cur.staffName,platform:d.platform,date:d.date,type:d.type,sale:Number(d.sale),comm:d.comm==="yes",ref:d.ref.trim(),items,
+          tpv:items.reduce((t,x)=>t+x.pv*x.qty,0),tmv:items.reduce((t,x)=>t+x.mv*x.qty,0),
+          // on a returned order the loss moves with the items, keeping any extra charges typed in
+          loss:bad?Math.max(0,Math.round((cur.loss+value(items)-value(cur.items))*100)/100):cur.loss};
+        const u=used(orders.map(x=>x.k===d.id?next:x));
+        items.forEach(x=>{const i=inv.find(y=>y.k===x.id);if(!i||u[x.id]>i.qty)fail(`${x.name} ka stock kam hai`)});
+        await put("orders",next);draft=parked||newDraft();parked=null;tab="ret";stFilter=next.status;return;
+      }
+      // the order id is fixed per draft, so a retry rewrites the same order and never deducts twice
+      if(orders.some(o=>o.k===d.id)){draft=newDraft();return}
+      const u=used(orders);
+      d.items.forEach(x=>{const i=inv.find(y=>y.k===x.id);if(!i||left(i,u)<x.qty)fail(`${x.name} ka stock kam hai`)});
+      const s=staff.find(y=>y.k===d.staff);if(!s)fail("Staff dobara chunein");
+      await put("orders",{k:d.id,staffId:s.k,staffName:s.name,platform:d.platform,date:d.date,type:d.type,sale:Number(d.sale),comm:d.comm==="yes",ref:d.ref.trim(),items:d.items,tpv:d.items.reduce((t,x)=>t+x.pv*x.qty,0),tmv:d.items.reduce((t,x)=>t+x.mv*x.qty,0),status:"Pending",sdate:"",loss:0,desc:""});
+      draft=newDraft();
+    },d.edit?"Order badal gaya":"Jar complete. Order Returns mein Pending hai.")}
+  else if(a==="status"){
+    const st=$("s_"+v).value,bad=BADST.includes(st),o=orders.find(x=>x.k===v);
+    const back=o.items.map((i,n)=>bad?Number($(`b_${v}_${n}`).value||0):0);
+    if(back.some((q,n)=>!Number.isInteger(q)||q<0||q>o.items[n].qty))return toast("Wapas quantity jar se zyada nahi ho sakti");
+    const loss=bad?Number($("l_"+v).value||0):0,refund=bad&&$("r_"+v).value==="yes",recov=refund?Number($("v_"+v).value||0):0,sdate=bad?$("d_"+v).value:today(),desc=bad?$("m_"+v).value.trim():"";
+    if(loss<0||recov<0||!sdate)return toast("Date, loss aur recovery sahi bharein");
+    act(async()=>{
+      await load();const cur=orders.find(x=>x.k===v);if(!cur)fail("Order nahi mila");
+      const next={...cur,status:st,loss,refund,recov,sdate,desc,items:cur.items.map((i,n)=>({...i,back:back[n]}))};
+      const u=used(orders.map(x=>x.k===v?next:x));
+      next.items.forEach(x=>{const i=inv.find(y=>y.k===x.id);if(i&&u[x.id]>i.qty)fail(`${x.name} ka wapas aaya stock use ho chuka hai`)});
+      await put("orders",next)},"Status save ho gaya")}
+  else if(a==="delOrder"){if(sure(b))act(async()=>{await drop("orders",v);if(draft.id===v){draft=parked||newDraft();parked=null}},"Order hata diya, stock wapas jud gaya")}
+  else if(a==="delStaff"){if(sure(b))act(()=>drop("staff",v),"Staff hata diya")}
+});
+document.addEventListener("submit",e=>{
+  e.preventDefault();if(!db||busy)return;
+  if(e.target.id==="staffForm"){
+    const name=$("sname").value.trim();if(!name)return;
+    if(staff.some(s=>s.name.toLowerCase()===name.toLowerCase()))return toast("Yeh naam pehle se hai");
+    const k=uid();act(()=>put("staff",{k,name}),"Staff add ho gaya")}
+  else if(e.target.id==="invForm"){
+    const x={k:editId||invId,cat:$("cat").value,name:$("name").value.trim(),pv:Number($("pv").value),mv:Number($("mv").value||0),qty:Number($("qty").value),date:$("date").value};
+    if(!x.name||x.pv<0||x.mv<0||!Number.isInteger(x.qty)||x.qty<1)return toast("Sahi details bharein");
+    act(async()=>{
+      await load();const n=used(orders)[x.k]||0;
+      if(inOrder(x.k)&&x.cat!=="stock")fail("Use ho chuka product expense nahi ban sakta");
+      if(x.qty<n)fail(`${n} pehle hi jar mein gaye hain. Quantity isse kam nahi ho sakti.`);
+      await put("inventory",x);editId=null;invId=uid()},"Save ho gaya")}
+});
+document.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.dataset.d)draft[t.dataset.d]=t.value;
+  if(t.id==="q")document.querySelectorAll(".ord").forEach(c=>c.hidden=!c.dataset.s.includes(t.value.toLowerCase()));
+});
+document.addEventListener("change",e=>{
+  const t=e.target;
+  if(["from","to","ch"].includes(t.id)){f[t.id]=t.value;render()}
+  if(t.id==="stf"){stFilter=t.value;render()}
+  if(t.classList.contains("rf"))$("rb_"+t.dataset.k).hidden=t.value!=="yes";
+  if(t.classList.contains("back")){const o=orders.find(x=>x.k===t.dataset.k);$("l_"+o.k).value=Math.max(0,Math.round(o.items.reduce((a,i,n)=>a+i.pv*(i.qty-Number($(`b_${o.k}_${n}`).value||0)),0)*100)/100)}
+  if(t.classList.contains("st"))$("x_"+t.dataset.k).hidden=!BADST.includes(t.value);
+});
+function showLogin(msg=""){
+  db=null;$("nav").innerHTML="";$("out").hidden=true;
+  $("app").innerHTML=`<form class="card" id="loginForm"><label for="em">Email</label><input id="em" type="email" autocomplete="username" required><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required><button class="full">Login</button>${msg?`<p class="bad">${esc(msg)}</p>`:""}</form>`;
+}
+let client=null;
+async function open_(){
+  try{
+    const {data:{session}}=await client.auth.getSession();
+    if(!session)return showLogin();
+    const allowed=ok(await client.from("allowed").select("email"));
+    if(!allowed.length){await client.auth.signOut();return showLogin("Is email ko access nahi diya gaya hai.")}
+    db=client;$("out").hidden=false;await load();render();
+  }catch(e){
+    db=null;$("app").innerHTML='<div class="card">Data load nahi hua. Internet, config.js aur Supabase project (paused to nahi) check karein, phir page dobara kholein.</div>';
+  }
+}
+document.addEventListener("submit",async e=>{
+  if(e.target.id!=="loginForm")return;
+  e.preventDefault();
+  const {error}=await client.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});
+  if(error)return toast("Login nahi hua. Email ya password check karein.");
+  open_();
+});
+$("out").addEventListener("click",async e=>{e.stopPropagation();await client.auth.signOut();location.reload()});
+if(!window.supabase||!window.CONFIG||CONFIG.url.includes("YAHAN"))$("app").innerHTML='<div class="card">config.js mein Supabase URL aur key daalein.</div>';
+else{client=window.supabase.createClient(CONFIG.url,CONFIG.key);open_()}
+</script>
+</body>
+</html>
